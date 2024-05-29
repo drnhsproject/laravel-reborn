@@ -4,15 +4,15 @@ namespace App\Tool\DTO;
 
 class ToolDTO
 {
-    private $id;
-    private $name;
-    private $description;
+    protected ?string $id;
+    protected string $name;
+    protected string $description;
 
     /**
      * Create a new class instance.
      */
     public function __construct(
-        string $id = null,
+        ?string $id,
         string $name,
         string $description
     ) {

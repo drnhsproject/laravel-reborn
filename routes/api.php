@@ -13,6 +13,7 @@ Route::get('/user', function (Request $request) {
 Route::apiResource('/products', ProductController::class);
 
 Route::apiResource('/tools', ToolController::class);
+
 Route::controller(ToolController::class)
     ->prefix('tools')
     ->group(function () {

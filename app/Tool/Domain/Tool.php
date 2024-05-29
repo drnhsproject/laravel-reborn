@@ -4,36 +4,34 @@ namespace App\Tool\Domain;
 
 class Tool
 {
-    private $id;
-    private $name;
-    private $description;
+    protected ?string $id;
+    protected string $name;
+    protected string $description;
 
     /**
      * Create a new class instance.
      */
     public function __construct(
-        string $id = null,
+        ?string $id = '0',
         string $name,
         string $description
     ) {
+        if (strlen($name) < 5) {
+            throw new \Exception('The name must be at least 5 characters long.');
+        }
+
+        if (strlen($description) > 100) {
+            throw new \Exception('The description must not exceed 100 characters.');
+        }
+
         $this->id = $id;
         $this->name = $name;
         $this->description = $description;
     }
 
-    function getId(): string
+    function getId(): ?string
     {
         return $this->id;
-    }
-
-    function getName(): string
-    {
-        return $this->name;
-    }
-
-    function getDescription(): string
-    {
-        return $this->description;
     }
 
     public function toArray(): array

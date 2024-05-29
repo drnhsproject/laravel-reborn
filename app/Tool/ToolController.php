@@ -3,33 +3,40 @@
 namespace App\Tool;
 
 use App\Http\Controllers\Controller;
-use App\Tool\Domain\Tool;
 use App\Tool\DTO\ToolDTO;
 use App\Tool\Request\ToolValidationRequest;
+use App\Tool\Services\BuyCommand;
+use App\Tool\Services\ChangeInfoCommand as ServicesChangeInfoCommand;
+use App\Tool\Services\ChangeInfoTool;
+use App\Tool\Services\GetAll;
 use App\Tool\Services\ToolService;
-use Illuminate\Http\JsonResponse;
+use App\Tool\Tool;
 use Illuminate\Http\Request;
 
 class ToolController extends Controller
 {
     protected $toolService;
+    protected Tool $model;
+    protected ToolRepositoryInterface $toolRepositoryInterface;
 
-    public function __construct(ToolService $toolService)
-    {
+    public function __construct(
+        ToolService $toolService,
+        Tool $model,
+        ToolRepositoryInterface $toolRepositoryInterface
+    ) {
         $this->toolService = $toolService;
+        $this->model = $model;
+        $this->toolRepositoryInterface = $toolRepositoryInterface;
     }
 
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         try {
-            $entries = $this->toolService->getAll();
+            $entries = (new GetAll($this->model))->handle();
             $count = $entries->count();
 
             return response()->json([
-                'message' => 'Tool created successfully',
+                'message' => 'Data Tool Retrieved',
                 'data' => $entries,
                 'count' => $count
             ], 200);
@@ -40,28 +47,18 @@ class ToolController extends Controller
         }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         try {
             $dataToDto = ToolDTO::toDto($request);
-            $tool = new Tool(
-                null,
-                $dataToDto->getName(),
-                $dataToDto->getDescription()
-            );
+            $name = $dataToDto->getName();
+            $desc = $dataToDto->getDescription();
 
             $entry = $this->toolService
-                ->add($tool);
+                ->buy(new BuyCommand(
+                    $name,
+                    $desc
+                ));
 
             return response()->json([
                 'message' => 'Tool created successfully',
@@ -74,9 +71,6 @@ class ToolController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         try {
@@ -93,17 +87,6 @@ class ToolController extends Controller
         }
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        dd('edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(ToolValidationRequest $request, string $id)
     {
         try {
@@ -116,14 +99,13 @@ class ToolController extends Controller
             }
 
             $toDto = ToolDTO::toDto($request);
-            $tool = new Tool(
-                $id,
-                $toDto->getName(),
-                $toDto->getDescription()
-            );
 
-            $this->toolService
-                ->edit($tool);
+            $id = $toDto->getId();
+            $name = $toDto->getName();
+            $desc = $toDto->getDescription();
+
+            (new ChangeInfoTool($this->toolRepositoryInterface))
+                ->handle(new ServicesChangeInfoCommand($id, $name, $desc));
 
             return response()->json([
                 'message' => 'Tool Updated',
@@ -131,14 +113,6 @@ class ToolController extends Controller
         } catch (\Throwable $th) {
             throw $th;
         }
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 
     public function softDelete(string $id)

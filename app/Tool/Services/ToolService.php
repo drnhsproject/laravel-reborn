@@ -3,49 +3,53 @@
 namespace App\Tool\Services;
 
 use App\Tool\Domain\Tool;
-use App\Tool\Tool as ToolTool;
 use App\Tool\ToolRepositoryInterface;
 
+class BuyCommand
+{
+    private string $name;
+    private string $description;
+
+    public function __construct(string $name, string $description)
+    {
+        $this->name = $name;
+        $this->description = $description;
+    }
+
+    public function asTool()
+    {
+        //validasi khusus pembelian sesuai rule bisnis pembelian
+        return new Tool(
+            '0',
+            $this->name,
+            $this->description
+        );
+    }
+}
 class ToolService
 {
-    protected $repository;
-    protected $model;
+    protected ToolRepositoryInterface $repository;
 
     /**
      * Create a new class instance.
      */
     public function __construct(
         ToolRepositoryInterface $repository,
-        ToolTool $model,
     ) {
         $this->repository = $repository;
-        $this->model = $model;
     }
 
-    public function add(Tool $tool)
+    public function buy(BuyCommand $command)
     {
+        $tool = $command->asTool();
+
         return $this->repository
             ->add($tool);
-    }
-
-    public function edit(Tool $tool)
-    {
-        return $this->repository
-            ->edit($tool);
     }
 
     public function getById(string $id)
     {
         return $this->repository->getById($id);
-    }
-
-    public function getAll()
-    {
-        $query = $this->model
-            ->orderByDesc('id')
-            ->get();
-
-        return $query;
     }
 
     public function softDelete(string $id)
