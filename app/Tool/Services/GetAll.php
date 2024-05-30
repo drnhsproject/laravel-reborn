@@ -16,7 +16,7 @@ class GetAll
         $this->model = $model;
     }
 
-    public function handle()
+    public function handle(): Tool
     {
         $query = $this->model
             ->orderByDesc('id')

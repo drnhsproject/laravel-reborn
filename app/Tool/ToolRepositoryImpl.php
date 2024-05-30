@@ -15,25 +15,30 @@ class ToolRepositoryImpl implements ToolRepositoryInterface
         //
     }
 
-    public function add(DomainTool $tool)
+    public function add(DomainTool $tool): Tool
     {
         $toolArray = $tool->toArray();
+
         $save = Tool::create($toolArray);
 
         return $save;
     }
 
-    public function edit(DomainTool $tool)
+    public function edit(DomainTool $tool, string $id): Tool
     {
+        $entry = $this->getById($id);
+
+        if (!$entry) {
+            return response()->json([
+                'message' => 'Not Found',
+            ], 404);
+        }
 
         $toolArray = $tool->toArray();
 
-        $id = $tool->getId();
+        $entry->update($toolArray);
 
-        $update = Tool::where('id', '=', $id)
-            ->update($toolArray);
-
-        return $update;
+        return $entry;
     }
 
     public function getById(string $id)

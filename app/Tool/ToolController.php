@@ -3,6 +3,7 @@
 namespace App\Tool;
 
 use App\Http\Controllers\Controller;
+use App\Services\ApiResponse;
 use App\Tool\DTO\ToolDTO;
 use App\Tool\Request\ToolValidationRequest;
 use App\Tool\Services\BuyCommand;
@@ -18,15 +19,18 @@ class ToolController extends Controller
     protected $toolService;
     protected Tool $model;
     protected ToolRepositoryInterface $toolRepositoryInterface;
+    protected ApiResponse $response;
 
     public function __construct(
         ToolService $toolService,
         Tool $model,
-        ToolRepositoryInterface $toolRepositoryInterface
+        ToolRepositoryInterface $toolRepositoryInterface,
+        ApiResponse $response
     ) {
         $this->toolService = $toolService;
         $this->model = $model;
         $this->toolRepositoryInterface = $toolRepositoryInterface;
+        $this->response = $response;
     }
 
     public function index()
@@ -35,15 +39,14 @@ class ToolController extends Controller
             $entries = (new GetAll($this->model))->handle();
             $count = $entries->count();
 
-            return response()->json([
-                'message' => 'Data Tool Retrieved',
-                'data' => $entries,
-                'count' => $count
-            ], 200);
+            return $this->response->success(
+                'Data Tool Retrieved',
+                200,
+                $entries,
+                $count,
+            );
         } catch (\Exception $e) {
-            return response()->json([
-                'message' => $e->getMessage()
-            ], 500);
+            return $this->response->error($e->getMessage());
         }
     }
 
@@ -60,14 +63,16 @@ class ToolController extends Controller
                     $desc
                 ));
 
-            return response()->json([
-                'message' => 'Tool created successfully',
-                'data' => $entry
-            ], 201);
+            $count = is_countable($entry) ? $entry->count() : ($entry ? 1 : 0);
+
+            return $this->response->success(
+                'Data Tool Retrieved',
+                201,
+                $entry,
+                $count
+            );
         } catch (\Exception $e) {
-            return response()->json([
-                'message' => $e->getMessage(),
-            ], 500);
+            return $this->response->error($e->getMessage());
         }
     }
 
@@ -75,43 +80,37 @@ class ToolController extends Controller
     {
         try {
             $entry = $this->toolService->getById($id);
+            $count = is_countable($entry) ? $entry->count() : ($entry ? 1 : 0);
 
-            return response()->json([
-                'message' => 'Data Retrieved',
-                'data' => $entry,
-            ], 200);
+            return $this->response->success(
+                'Data Tool Retrieved',
+                200,
+                $entry,
+                $count
+            );
         } catch (\Exception $e) {
-            return response()->json([
-                'message' => $e->getMessage()
-            ], 500);
+            return $this->response->error($e->getMessage());
         }
     }
 
     public function update(ToolValidationRequest $request, string $id)
     {
         try {
-            $entry = $this->toolService->getById($id);
-
-            if (!$entry) {
-                return response()->json([
-                    'message' => 'Not Found',
-                ], 404);
-            }
-
             $toDto = ToolDTO::toDto($request);
 
-            $id = $toDto->getId();
-            $name = $toDto->getName();
-            $desc = $toDto->getDescription();
+            $entry = (new ChangeInfoTool($this->toolRepositoryInterface, $id))
+                ->handle(new ServicesChangeInfoCommand($toDto));
 
-            (new ChangeInfoTool($this->toolRepositoryInterface))
-                ->handle(new ServicesChangeInfoCommand($id, $name, $desc));
+            $count = is_countable($entry) ? $entry->count() : ($entry ? 1 : 0);
 
-            return response()->json([
-                'message' => 'Tool Updated',
-            ], 200);
-        } catch (\Throwable $th) {
-            throw $th;
+            return $this->response->success(
+                'Data Tool Updated',
+                200,
+                $entry,
+                $count
+            );
+        } catch (\Exception $e) {
+            return $this->response->error($e->getMessage());
         }
     }
 
@@ -120,17 +119,22 @@ class ToolController extends Controller
         try {
             $entry = $this->toolService->softDelete($id);
 
+            $count = is_countable($entry) ? $entry->count() : ($entry ? 1 : 0);
+
             if (!$entry) {
                 return response()->json([
                     'message' => 'Data not found'
                 ], 404);
             }
 
-            return response()->json([
-                'message' => 'Data Deleted'
-            ], 200);
-        } catch (\Throwable $th) {
-            throw $th;
+            return $this->response->success(
+                'Data Tool Deleted',
+                200,
+                $entry,
+                $count
+            );
+        } catch (\Exception $e) {
+            return $this->response->error($e->getMessage());
         }
     }
 }

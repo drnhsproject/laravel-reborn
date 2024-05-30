@@ -16,7 +16,7 @@ class BuyCommand
         $this->description = $description;
     }
 
-    public function asTool()
+    public function asTool(): Tool
     {
         //validasi khusus pembelian sesuai rule bisnis pembelian
         return new Tool(

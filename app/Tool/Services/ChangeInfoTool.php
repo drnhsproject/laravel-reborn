@@ -3,31 +3,27 @@
 namespace App\Tool\Services;
 
 use App\Tool\Domain\Tool;
+use App\Tool\DTO\ToolDTO;
+use App\Tool\Tool as ToolModel;
 use App\Tool\ToolRepositoryInterface;
 
 class ChangeInfoCommand
 {
-    private string $id;
-    private string $name;
-    private string $description;
+    private ToolDTO $toolDto;
 
     public function __construct(
-        string $id,
-        string $name,
-        string $description
+        ToolDTO $toolDTO
     ) {
-        $this->id = $id;
-        $this->name = $name;
-        $this->description = $description;
+        $this->toolDto = $toolDTO;
     }
 
-    public function asInfoTool()
+    public function asInfoTool(): Tool
     {
         //validasi khusus pembelian sesuai rule bisnis pembelian
         return new Tool(
-            $this->id,
-            $this->name,
-            $this->description
+            $this->toolDto->getId(),
+            $this->toolDto->getName(),
+            $this->toolDto->getDescription()
         );
     }
 }
@@ -38,17 +34,21 @@ class ChangeInfoTool
      * Create a new class instance.
      */
     private ToolRepositoryInterface $repository;
+    private string $id;
 
-    public function __construct(ToolRepositoryInterface $repository)
-    {
+    public function __construct(
+        ToolRepositoryInterface $repository,
+        string $id
+    ) {
         $this->repository = $repository;
+        $this->id = $id;
     }
 
-    public function handle(ChangeInfoCommand $command)
+    public function handle(ChangeInfoCommand $command): ToolModel
     {
         $infoTool = $command->asInfoTool();
 
         return $this->repository
-            ->edit($infoTool);
+            ->edit($infoTool, $this->id);
     }
 }
