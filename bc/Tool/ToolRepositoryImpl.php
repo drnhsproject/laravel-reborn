@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Tool;
+namespace Bc\Tool;
 
-use App\Tool\Domain\Tool as DomainTool;
-use App\Tool\Tool;
+use Bc\Tool\Domain\Tool as DomainTool;
+use Bc\Tool\Tool;
 
 class ToolRepositoryImpl implements ToolRepositoryInterface
 {

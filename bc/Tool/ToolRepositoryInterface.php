@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tool;
+namespace Bc\Tool;
 
-use App\Tool\Domain\Tool;
+use Bc\Tool\Domain\Tool;
 
 interface ToolRepositoryInterface
 {

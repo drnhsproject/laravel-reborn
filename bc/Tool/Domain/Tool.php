@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tool\Domain;
+namespace Bc\Tool\Domain;
 
 class Tool
 {

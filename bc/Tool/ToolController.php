@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Tool;
+namespace Bc\Tool;
 
 use App\Http\Controllers\Controller;
 use App\Services\ApiResponse;
-use App\Tool\DTO\ToolDTO;
-use App\Tool\Request\ToolValidationRequest;
-use App\Tool\Services\BuyCommand;
-use App\Tool\Services\ChangeInfoCommand as ServicesChangeInfoCommand;
-use App\Tool\Services\ChangeInfoTool;
-use App\Tool\Services\GetAll;
-use App\Tool\Services\ToolService;
-use App\Tool\Tool;
+use Bc\Tool\DTO\ToolDTO;
+use Bc\Tool\Request\ToolValidationRequest;
+use Bc\Tool\Services\BuyCommand;
+use Bc\Tool\Services\ChangeInfoCommand as ServicesChangeInfoCommand;
+use Bc\Tool\Services\ChangeInfoTool;
+use Bc\Tool\Services\GetAll;
+use Bc\Tool\Services\ToolService;
+use Bc\Tool\Tool;
 use Illuminate\Http\Request;
 
 class ToolController extends Controller

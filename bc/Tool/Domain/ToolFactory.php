@@ -1,7 +1,7 @@
 <?
 
-use App\Tool\Domain\Tool;
-use App\Tool\DTO\ToolDTO;
+use Bc\Tool\Domain\Tool;
+use Bc\Tool\DTO\ToolDTO;
 
 class ToolFactory
 {

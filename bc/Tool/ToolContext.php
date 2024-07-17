@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tool;
+namespace Bc\Tool;
 
 class ToolContext
 {

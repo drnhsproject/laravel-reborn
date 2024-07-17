@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Tool\Services;
+namespace Bc\Tool\Services;
 
-use App\Tool\Domain\Tool;
-use App\Tool\DTO\ToolDTO;
-use App\Tool\Tool as ToolModel;
-use App\Tool\ToolRepositoryInterface;
+use Bc\Tool\Domain\Tool;
+use Bc\Tool\DTO\ToolDTO;
+use Bc\Tool\Tool as ToolModel;
+use Bc\Tool\ToolRepositoryInterface;
 
 class ChangeInfoCommand
 {

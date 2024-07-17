@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tool\Services;
+namespace Bc\Tool\Services;
 
-use App\Tool\Tool;
+use Bc\Tool\Tool;
 
 class GetAll
 {
