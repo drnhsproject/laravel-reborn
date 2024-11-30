@@ -1,17 +1,17 @@
 <?php
 
-namespace Bc\Tool;
+namespace bc\Tool;
 
 use App\Http\Controllers\Controller;
 use App\Services\ApiResponse;
-use Bc\Tool\DTO\ToolDTO;
-use Bc\Tool\Request\ToolValidationRequest;
-use Bc\Tool\Services\BuyCommand;
-use Bc\Tool\Services\ChangeInfoCommand as ServicesChangeInfoCommand;
-use Bc\Tool\Services\ChangeInfoTool;
-use Bc\Tool\Services\GetAll;
-use Bc\Tool\Services\ToolService;
-use Bc\Tool\Tool;
+use bc\Tool\DTO\ToolDTO;
+use bc\Tool\Request\ToolValidationRequest;
+use bc\Tool\Services\BuyCommand;
+use bc\Tool\Services\ChangeInfoCommand as ServicesChangeInfoCommand;
+use bc\Tool\Services\ChangeInfoTool;
+use bc\Tool\Services\GetAll;
+use bc\Tool\Services\ToolService;
+use bc\Tool\Tool;
 use Illuminate\Http\Request;
 
 class ToolController extends Controller
@@ -80,6 +80,7 @@ class ToolController extends Controller
     {
         try {
             $entry = $this->toolService->getById($id);
+
             $count = is_countable($entry) ? $entry->count() : ($entry ? 1 : 0);
 
             return $this->response->success(

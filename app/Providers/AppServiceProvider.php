@@ -3,10 +3,8 @@
 namespace App\Providers;
 
 use App\Interfaces\ProductRepositoryInterface;
-use App\Interfaces\ToolRepositoryInterface;
 use App\Repositories\ProductRepository;
-use App\Repositories\ToolRepository;
-use App\Tool\ToolContext;
+use bc\Tool\ToolContext;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider

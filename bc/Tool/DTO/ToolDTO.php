@@ -1,6 +1,6 @@
 <?php
 
-namespace Bc\Tool\DTO;
+namespace bc\Tool\DTO;
 
 class ToolDTO
 {

@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProductController;
-use App\Tool\ToolController;
+use bc\Tool\ToolController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 

@@ -1,9 +1,9 @@
 <?php
 
-namespace Bc\Tool\Services;
+namespace bc\Tool\Services;
 
-use Bc\Tool\Domain\Tool;
-use Bc\Tool\ToolRepositoryInterface;
+use bc\Tool\Domain\Tool;
+use bc\Tool\ToolRepositoryInterface;
 
 class BuyCommand
 {

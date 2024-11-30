@@ -1,7 +1,9 @@
 <?
 
-use Bc\Tool\Domain\Tool;
-use Bc\Tool\DTO\ToolDTO;
+namespace bc\Tool\Domain;
+
+use bc\Tool\Domain\Tool;
+use bc\Tool\DTO\ToolDTO;
 
 class ToolFactory
 {

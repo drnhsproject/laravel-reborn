@@ -1,6 +1,6 @@
 <?php
 
-namespace Bc\Tool\Request;
+namespace bc\Tool\Request;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;

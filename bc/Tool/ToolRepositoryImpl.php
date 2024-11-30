@@ -1,20 +1,13 @@
 <?php
 
-namespace Bc\Tool;
+namespace bc\Tool;
 
-use Bc\Tool\Domain\Tool as DomainTool;
-use Bc\Tool\Tool;
+use bc\Tool\Domain\Tool as DomainTool;
+use bc\Tool\Tool;
+use Illuminate\Support\Facades\DB;
 
 class ToolRepositoryImpl implements ToolRepositoryInterface
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
     public function add(DomainTool $tool): Tool
     {
         $toolArray = $tool->toArray();
@@ -26,7 +19,7 @@ class ToolRepositoryImpl implements ToolRepositoryInterface
 
     public function edit(DomainTool $tool, string $id): Tool
     {
-        $entry = $this->getById($id);
+        $entry = Tool::find($id);
 
         if (!$entry) {
             return response()->json([
@@ -34,16 +27,14 @@ class ToolRepositoryImpl implements ToolRepositoryInterface
             ], 404);
         }
 
-        $toolArray = $tool->toArray();
-
-        $entry->update($toolArray);
-
+        $entry->save($tool->toArray());
         return $entry;
     }
 
     public function getById(string $id)
     {
-        $entry = Tool::findOrFail($id);
+        return Tool::where('id', $id)->first();
+
         return $entry;
     }
 }

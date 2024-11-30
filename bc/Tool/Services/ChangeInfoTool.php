@@ -1,11 +1,10 @@
 <?php
 
-namespace Bc\Tool\Services;
+namespace bc\Tool\Services;
 
-use Bc\Tool\Domain\Tool;
-use Bc\Tool\DTO\ToolDTO;
-use Bc\Tool\Tool as ToolModel;
-use Bc\Tool\ToolRepositoryInterface;
+use bc\Tool\Domain\Tool;
+use bc\Tool\DTO\ToolDTO;
+use bc\Tool\ToolRepositoryInterface;
 
 class ChangeInfoCommand
 {
@@ -44,7 +43,7 @@ class ChangeInfoTool
         $this->id = $id;
     }
 
-    public function handle(ChangeInfoCommand $command): ToolModel
+    public function handle(ChangeInfoCommand $command): Tool
     {
         $infoTool = $command->asInfoTool();
 

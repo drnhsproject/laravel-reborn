@@ -1,6 +1,6 @@
 <?php
 
-namespace Bc\Tool;
+namespace bc\Tool;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

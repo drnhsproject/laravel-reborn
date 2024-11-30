@@ -1,8 +1,8 @@
 <?php
 
-namespace Bc\Tool;
+namespace bc\Tool;
 
-use Bc\Tool\Domain\Tool;
+use bc\Tool\Domain\Tool;
 
 interface ToolRepositoryInterface
 {

@@ -1,8 +1,9 @@
 <?php
 
-namespace Bc\Tool\Services;
+namespace bc\Tool\Services;
 
-use Bc\Tool\Tool;
+use bc\Tool\Tool;
+use Illuminate\Database\Eloquent\Collection;
 
 class GetAll
 {
@@ -16,7 +17,7 @@ class GetAll
         $this->model = $model;
     }
 
-    public function handle(): Tool
+    public function handle(): Collection
     {
         $query = $this->model
             ->orderByDesc('id')
