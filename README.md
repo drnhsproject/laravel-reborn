@@ -1,4 +1,4 @@
-# laravel-11-reborn
+# Laravel Reborn
 Welcome To Laravel 11 Charlie Reborn update to 12.
 
 ## Getting started
