@@ -1,5 +1,5 @@
 # laravel-11-reborn
-Welcome To Laravel 11 Charlie Reborn.
+Welcome To Laravel 11 Charlie Reborn update to 12.
 
 ## Getting started
 ```
